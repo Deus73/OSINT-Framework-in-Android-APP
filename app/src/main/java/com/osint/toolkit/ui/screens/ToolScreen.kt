@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,10 +30,15 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -65,7 +69,7 @@ fun ToolScreen(
                     }
                 },
                 actions = {
-                    if (node?.url != null) {
+                    if (!node?.url.isNullOrBlank()) {
                         IconButton(onClick = onToggleFavorite) {
                             Icon(
                                 if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
@@ -76,8 +80,8 @@ fun ToolScreen(
                         IconButton(onClick = {
                             val share = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
-                                putExtra(Intent.EXTRA_SUBJECT, node.name)
-                                putExtra(Intent.EXTRA_TEXT, "${node.name}\n${node.url}")
+                                putExtra(Intent.EXTRA_SUBJECT, node?.name ?: "")
+                                putExtra(Intent.EXTRA_TEXT, "${node?.name}\n${node?.url}")
                             }
                             context.startActivity(Intent.createChooser(share, "Deel tool"))
                         }) {
@@ -94,6 +98,10 @@ fun ToolScreen(
             }
             return@Scaffold
         }
+        var editableUrl by remember(node.url) { mutableStateOf(node.url ?: "") }
+        val targetUrl = editableUrl.trim().ifBlank { node.url.orEmpty() }
+        val needsManualUrl = node.editUrl || node.googleDork
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -126,9 +134,22 @@ fun ToolScreen(
             }
 
             if (!node.url.isNullOrBlank()) {
+                if (needsManualUrl) {
+                    OutlinedTextField(
+                        value = editableUrl,
+                        onValueChange = { editableUrl = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("URL / zoekterm aanpassen (voor D/M)") },
+                        supportingText = { Text("Pas de URL aan met je zoekterm of parameter en open daarna de tool.") },
+                        minLines = 2
+                    )
+                    Spacer(Modifier.height(10.dp))
+                }
+
                 Button(
-                    onClick = { onOpenInApp(node.name, node.url) },
-                    modifier = Modifier.fillMaxWidth()
+                    onClick = { onOpenInApp(node.name, targetUrl) },
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = targetUrl.isNotBlank()
                 ) {
                     Icon(Icons.Default.PlayArrow, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
@@ -137,10 +158,11 @@ fun ToolScreen(
                 Spacer(Modifier.height(8.dp))
                 OutlinedButton(
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(node.url))
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl))
                         context.startActivity(intent)
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = targetUrl.isNotBlank()
                 ) {
                     Icon(Icons.Default.OpenInBrowser, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
@@ -174,7 +196,7 @@ fun ToolScreen(
                         Spacer(Modifier.height(8.dp))
                         val notes = mutableListOf<String>()
                         if (node.localInstall) notes.add("T: moet lokaal geïnstalleerd/uitgevoerd worden (link opent projectpagina).")
-                        if (node.googleDork) notes.add("D: Google Dork — pas de query aan in de URL.")
+                        if (node.googleDork) notes.add("D: Google Dork — pas de query/URL aan met je zoekterm.")
                         if (node.registration) notes.add("R: registratie vereist.")
                         if (node.editUrl) notes.add("M: URL handmatig aanpassen met je zoekterm.")
                         if (node.api) notes.add("API beschikbaar.")
