@@ -81,14 +81,14 @@ fun HomeScreen(
                 .padding(padding)
         ) {
             Image(
-                painter = painterResource(id = R.drawable.dda_logo),
-                contentDescription = "Digital Dope Advisors",
+                painter = painterResource(id = R.drawable.app_logo),
+                contentDescription = "OSINT Framework - Digital Dope Advisors",
                 modifier = Modifier
                     .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 2.dp)
-                    .height(44.dp)
+                    .height(96.dp)
                     .fillMaxWidth(),
                 contentScale = ContentScale.Fit,
-                alignment = Alignment.CenterStart
+                alignment = Alignment.Center
             )
 
             OutlinedTextField(
