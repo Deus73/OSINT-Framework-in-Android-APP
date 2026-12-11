@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/github-banner.png" alt="OSINT Framework Android App - Digital Dope Advisors" width="100%" />
+</p>
+
 # OSINT Framework — Android App
 
 Android app that bundles the full [OSINT Framework](https://osintframework.com/) ([lockfale/osint-framework](https://github.com/lockfale/osint-framework)) and makes every tool runnable directly inside the app.
