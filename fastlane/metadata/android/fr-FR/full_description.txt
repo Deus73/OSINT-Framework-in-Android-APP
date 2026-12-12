@@ -1,0 +1,14 @@
+OSINT Framework Android App apporte le catalogue complet d’OSINT Framework sur votre téléphone.
+
+Parcourez 33 catégories et 1170 outils, recherchez par nom ou mot-clé, consultez les détails (entrée, sortie, notes OPSEC) et ouvrez les outils directement dans l’app via un WebView intégré.
+
+Fonctions :
+- Arborescence OSINT Framework complète incluse dans l’app
+- Recherche dans les outils, descriptions et chemins
+- Détails des outils avec notes OPSEC et d’usage
+- Ouvrir et exécuter les outils dans l’app ou dans le navigateur
+- Favoris pour un accès rapide
+- Champ URL modifiable pour les outils D/M
+
+Développée par Digital Dope Advisors. Utilise le jeu de données public OSINT Framework avec attribution.
+À utiliser uniquement à des fins légales et éthiques.

@@ -1,0 +1,14 @@
+OSINT Framework Android App brengt de volledige OSINT Framework-catalogus naar je telefoon.
+
+Blader door 33 categorieën en 1170 tools, zoek op naam of trefwoord, bekijk tool-details (input, output, OPSEC-notities) en open tools direct in de app via een ingebouwde WebView.
+
+Functies:
+- Volledige OSINT Framework-boom gebundeld in de app
+- Zoeken op tools, beschrijvingen en paden
+- Tooldetails met OPSEC- en gebruiksnotities
+- Open en voer tools uit in de app of in je browser
+- Favorieten voor snelle toegang
+- Bewerkbaar URL-veld voor D/M-tools
+
+Gebouwd door Digital Dope Advisors. Gebruikt de publieke OSINT Framework-dataset met bronvermelding.
+Gebruik alleen voor legale en ethische doeleinden.
