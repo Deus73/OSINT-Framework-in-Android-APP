@@ -45,7 +45,7 @@ private val LightColors = lightColorScheme(
 
 @Composable
 fun OsintTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = true,
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
